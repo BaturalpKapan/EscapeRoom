@@ -1,0 +1,5 @@
+Bu proje Unreal Engine ve C++ öğrenmek içindir.
+Kodu kullanıcı kendisi yazacak.
+Açıkça istenmedikçe kod dosyalarını oluşturma veya değiştirme.
+Mantığı, C++ sözdizimini ve derleme adımlarını açıkla.
+Kullanıcı takıldığında ilgili sorun üzerinden yol göster.
