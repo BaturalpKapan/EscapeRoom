@@ -7,6 +7,7 @@
 #include "DoorComponent.generated.h"
 
 
+class UStaticMeshComponent;
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class ESCAPEROOM_API UDoorComponent : public UActorComponent
 {
@@ -23,6 +24,11 @@ protected:
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	UFUNCTION(BlueprintCallable, Category = "Door")
+	void OpenDoor();
+
+	UFUNCTION(BlueprintCallable, Category = "Door")
+	void CloseDoor();
 private:
 	FRotator ClosedRotation = FRotator::ZeroRotator;
 	float OpeningDuration = 2.0f;
@@ -30,4 +36,8 @@ private:
 	float ElapsedTimeC = 0.0f;
 	float OpeningDelay = 2.0f;
 	float ClosingDelay = 2.0f;
+	bool doorOpen = false;
+	bool doorClose = false;
+	UPROPERTY()
+	TObjectPtr<UStaticMeshComponent> DoorMesh = nullptr;
 };
